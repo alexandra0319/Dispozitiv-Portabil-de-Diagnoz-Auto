@@ -30,22 +30,6 @@
 
 ---
 
-## Pinout ESP32-S3
-
-| Periferic | Pin modul | Pin ESP32-S3 | Descriere |
-| :--- | :--- | :--- | :--- |
-| **Display TFT** | `CS` | `GPIO 10` | Chip Select (SPI) |
-| **Display TFT** | `DC` | `GPIO 9` | Data / Command |
-| **Display TFT** | `RST` | `GPIO 14` | Reset hardware |
-| **Display TFT** | `MOSI` | `GPIO 11` | Date ESP32-S3 → Display |
-| **Display TFT** | `SCK` | `GPIO 12` | Ceas SPI |
-| **Display TFT** | `MISO` | `GPIO 13` | Date Display → ESP32-S3 |
-| **Display TFT** | `BLK` | `GPIO 4` | Control luminozitate (PWM) |
-| **Transceiver CAN** | `D` (TX) | `GPIO 17` | Transmisie TWAI către SN65HVD230 |
-| **Transceiver CAN** | `R` (RX) | `GPIO 18` | Recepție TWAI de la SN65HVD230 |
-| **Board** | `RGB_LED` | `GPIO 48` | LED RGB integrat pe placa de dezvoltare |
-
----
 
 ## Arhitectura Software și Dependențe
 
@@ -53,22 +37,10 @@ Firmware-ul este dezvoltat în **Arduino IDE** (C++) și este organizat ca o ma�
 
 ### Biblioteci utilizate:
 * `WiFi.h` & `SPI.h` (incluse în nucleul `arduino-esp32`)
-* [`Adafruit_GFX`](https://github.com/adafruit/Adafruit-GFX-library) & [`Adafruit_ILI9341`](https://github.com/adafruit/Adafruit_ILI9341) — randare grafică pe ecranul TFT
-* [`Keypad`](https://github.com/Chris--A/Keypad) — citirea tastaturii matriciale `4×3`
-* [`ELMduino`](https://github.com/PowerBroker2/ELMduino) — interogarea și decodarea comenzilor OBD-II prin ELM327
+* [`Adafruit_GFX`]
+* [`Keypad`] — citirea tastaturii matriciale `4×3`
+* [`ELMduino`] — interogarea și decodarea comenzilor OBD-II prin ELM327
 * `driver/twai.h` — driver nativ ESP-IDF pentru comunicația CAN pe fir
 
 ---
 
-## Navigare și Utilizare
-
-* **Navigare în meniu:** Tastele de navigare Sus / Jos, confirmare (`OK`) și revenire la ecranul anterior (`Înapoi`).
-* **Configurare ELM327 Wi-Fi:**
-  * SSID implicit: `WiFi_OBDII` (fără parolă)
-  * IP & Port: `192.168.0.10` / `35000`
-  *(Parametrii pot fi modificați direct în codul sursă, în secțiunea `ELM327 Wi-Fi`).*
-```[cite: 1, 2]
-
----
-
-Dacă vrei, putem adăuga și o secțiune scurtă de **Instalare / Compilare** (cu pașii din Arduino IDE și setările pentru placa ESP32-S3) sau o secțiune de **Direcții viitoare**.
