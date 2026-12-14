@@ -35,6 +35,13 @@
 
 Firmware-ul este dezvoltat în **Arduino IDE** (C++) și este organizat ca o mașină de stări care gestionează tranzițiile dintre ecrane și achiziția de date.
 
+## Navigare și Utilizare
+
+* **Navigare în meniu:** Tastele de navigare Sus / Jos, confirmare (`OK`) și revenire la ecranul anterior (`Înapoi`).
+* **Configurare ELM327 Wi-Fi:**
+  * SSID implicit: `WiFi_OBDII` (fără parolă)
+  * IP & Port: `192.168.0.10` / `35000`
+
 ### Biblioteci utilizate:
 * `WiFi.h` & `SPI.h` (incluse în nucleul `arduino-esp32`)
 * [`Adafruit_GFX`]
